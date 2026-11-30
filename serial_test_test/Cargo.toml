@@ -6,9 +6,6 @@ rust-version.workspace = true
 description = "External testing crate for serial_test"
 license = "MIT"
 
-[package.metadata.cargo-all-features]
-skip_optional_dependencies = true
-
 [dependencies]
 env_logger = { version = ">=0.6.1, <0.12", default-features = false }
 lock_api = { version = ">=0.4.7, <0.5", default-features = false }

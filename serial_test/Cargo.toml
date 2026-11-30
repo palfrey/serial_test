@@ -16,11 +16,6 @@ all-features = true
 # defines the configuration attribute `docsrs`
 rustdoc-args = ["--cfg", "docsrs"]
 
-[package.metadata.cargo-all-features]
-skip_optional_dependencies = true
-denylist = ["docsrs"]
-always_include_features = ["test_logging"]
-
 [dependencies]
 document-features = { version = ">=0.2.0, <0.3", default-features = false, features = ["default"], optional = true }
 env_logger = { version = ">=0.6.1, <0.12", default-features = false, optional = true }

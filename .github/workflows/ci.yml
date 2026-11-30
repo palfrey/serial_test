@@ -35,12 +35,14 @@ jobs:
         env:
           RUSTFLAGS: -Dwarnings
         continue-on-error: ${{ matrix.rust == 'nightly' || matrix.rust == 'beta' }}
-      - name: Install "build all features"
-        run: cargo install cargo-all-features --version 1.12.0 --force --locked
-      - name: Build all features
-        run: cargo build-all-features
-      - name: Test all features
-        run: cargo test-all-features -- -- --nocapture
+      - name: Install cargo-hack
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-hack
+      - name: Build feature powerset
+        run: cargo hack --workspace --feature-powerset --exclude-features docsrs --features test_logging --ignore-unknown-features build
+      - name: Test feature powerset
+        run: cargo hack --workspace --feature-powerset --exclude-features docsrs --features test_logging --ignore-unknown-features test -- --nocapture
         env:
           RUST_TEST_THREADS: 3 # So the parallel tests have enough threads
           RUST_LOG: debug
